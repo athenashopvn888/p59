@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import DeliveryCatalog from "./DeliveryCatalog";
+import DeliveryCatalog, { type Product } from "./DeliveryCatalog";
 import P59WebChat from "./P59WebChat";
 import menu from "./delivery-menu.json";
+import { getDeliveryCatalog } from "../lib/deliveryCatalog";
 import NearMeFaq from "../components/NearMeFaq";
 import nearMeFaq from "../lib/nearMeFaq.json";
 
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function DeliveryPage() {
+export default async function DeliveryPage() {
+  const products = await getDeliveryCatalog(menu.products as Product[]);
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -60,7 +62,7 @@ export default function DeliveryPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <DeliveryCatalog />
+      <DeliveryCatalog products={products} />
       <P59WebChat />
       <NearMeFaq id="delivery-near-me" q={nearMeFaq.delivery!.q} a={nearMeFaq.delivery!.a} />
     </>

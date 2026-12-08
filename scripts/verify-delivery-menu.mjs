@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 
 const menu = JSON.parse(await readFile(new URL("../app/delivery/delivery-menu.json", import.meta.url), "utf8"));
 const component = await readFile(new URL("../app/delivery/DeliveryCatalog.tsx", import.meta.url), "utf8");
+const loader = await readFile(new URL("../app/lib/deliveryCatalog.ts", import.meta.url), "utf8");
 const css = await readFile(new URL("../app/delivery/delivery.css", import.meta.url), "utf8");
 const drawer = await readFile(new URL("../app/delivery/ProductDetailsDrawer.tsx", import.meta.url), "utf8");
 const chat = await readFile(new URL("../app/delivery/P59WebChat.tsx", import.meta.url), "utf8");
@@ -20,7 +21,8 @@ const products = menu.products;
 assert.deepEqual([menu.store.id, menu.store.code, menu.store.pod], ["P59", "PL501", "POD01"]);
 assert.equal(menu.catalogVersion, "seed-f2457c32eed8");
 assert.equal(products.length, 63);
-assert(component.includes("api/catalog?store=P59"));
+assert(loader.includes("api/catalog?store=P59"));
+assert(!loader.includes(">= 50") && !component.includes(">= 50"));
 assert(!component.includes("Other weights") && !component.includes("SKU {product.sku}") && !component.includes("Product, SKU"));
 assert(!component.includes("product.sku") && !component.includes("parseTierSku"));
 assert(products.every((product) => product.publicProductId && product.tier && product.images.length === 1));
