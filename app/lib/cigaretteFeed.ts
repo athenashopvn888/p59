@@ -9,7 +9,7 @@ import {
 } from "./cigDecision";
 import { allFlowers, allItems, type ItemProduct } from "./products";
 import { SHOW_CIGARETTES, cigaretteEnvHardOff } from "./siteConfig";
-import { getCigaretteDataset } from "./tvStock";
+import { getCigaretteDataset } from "./fullPos";
 
 export type CigaretteSnapshot = {
   web: CigaretteSurfaceDecision & { wording: CigaretteWording };
@@ -53,9 +53,9 @@ export async function readCigaretteFeed(): Promise<CigaretteSnapshot> {
     const live = dataset?.source === "live";
     const items = Array.isArray(dataset?.items) ? dataset.items : allItems;
     const cig = dataset?.cig ?? null;
-    return snapshotFrom(cig, items.length ? items : allItems, live, !live && !cig);
+    return snapshotFrom(cig, items, live, !live && !cig);
   } catch {
-    return snapshotFrom(null, allItems, false, true);
+    return snapshotFrom(null, [], false, true);
   }
 }
 
