@@ -3,11 +3,9 @@
 import { useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import styles from "./SixRedLeafTopBanner.module.css";
+import { useSixRedLeafBannerConfig } from "./useSixRedLeafBannerConfig";
 
-const DESKTOP_SRC = "/images/sixredleaf-delivery-desktop.webp";
-const MOBILE_SRC = "/images/sixredleaf-delivery-mobile.webp";
 const IMAGE_ALT = "Native cigarette carton delivery Toronto - Six Red Leaf (Sponsored)";
-const LINK_HREF = "https://sixredleaf.com/delivery";
 const LINK_LABEL = "SixRedLeaf Smoke Shop - Native Smoke Delivery (Sponsored)";
 
 function isTvBoardPath(pathname: string | null): boolean {
@@ -52,6 +50,7 @@ function collapseLeftoverNavClearance(banner: HTMLElement) {
 export default function SixRedLeafTopBanner() {
   const pathname = usePathname();
   const wrapRef = useRef<HTMLElement>(null);
+  const srl = useSixRedLeafBannerConfig();
   const hidden = isTvBoardPath(pathname);
 
   useLayoutEffect(() => {
@@ -61,13 +60,13 @@ export default function SixRedLeafTopBanner() {
     collapseLeftoverNavClearance(banner);
   }, [hidden, pathname]);
 
-  if (hidden) return null;
+  if (hidden || !srl.visible) return null;
 
   return (
     <aside ref={wrapRef} className={styles.wrap} data-sixredleaf-top-banner="" aria-label={LINK_LABEL}>
       <a
         className={styles.link}
-        href={LINK_HREF}
+        href={srl.href}
         target="_blank"
         rel="sponsored noopener noreferrer"
         aria-label={LINK_LABEL}
@@ -75,7 +74,7 @@ export default function SixRedLeafTopBanner() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className={`${styles.image} ${styles.desktop}`}
-          src={DESKTOP_SRC}
+          src={srl.desktopImage ?? "/images/sixredleaf-delivery-desktop.webp"}
           alt={IMAGE_ALT}
           width={1440}
           height={480}
@@ -83,7 +82,7 @@ export default function SixRedLeafTopBanner() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className={`${styles.image} ${styles.mobile}`}
-          src={MOBILE_SRC}
+          src={srl.mobileImage ?? "/images/sixredleaf-delivery-mobile.webp"}
           alt={IMAGE_ALT}
           width={800}
           height={800}
