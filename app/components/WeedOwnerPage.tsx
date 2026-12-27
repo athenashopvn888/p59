@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SixRedLeafTopBanner from "./SixRedLeafTopBanner";
 import styles from "./WeedOwnerPage.module.css";
 
 const flowerCollections = [
@@ -32,6 +33,7 @@ export function WeedOwnerPage() {
 
   return <main className={styles.page}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+    <SixRedLeafTopBanner />
     <header className={styles.hero}>
       <p className={styles.eyebrow}>PLANETS 59 · Torbram / Airport Road · Unit 59</p>
       <h1>24-Hour Cannabis Dispensary in Brampton</h1>

@@ -1,0 +1,54 @@
+.wrap {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px 16px 12px;
+}
+
+.link {
+  display: block;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 12px;
+  line-height: 0;
+}
+
+.link:focus-visible {
+  outline: 3px solid #f8f9ff;
+  outline-offset: 3px;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.desktop {
+  display: none;
+}
+
+.mobile {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding: 20px 24px 16px;
+  }
+
+  .desktop {
+    display: block;
+  }
+
+  .mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .wrap {
+    padding: 12px 16px 10px;
+  }
+}

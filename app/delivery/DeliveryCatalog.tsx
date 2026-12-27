@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 import ProductDetailsDrawer from "./ProductDetailsDrawer";
 import DeliveryBanner from "../components/DeliveryBanner";
+import SixRedLeafTopBanner from "../components/SixRedLeafTopBanner";
 import { deliveryTierRanges, tierRangeText } from "../lib/tierPriceRanges";
 
 type PriceOption = { key: string; label: string; price: number };
@@ -96,6 +97,7 @@ export default function Catalog({ products }: { products: Product[] }) {
         <Link className="p59Brand" href="/" aria-label="PLANETS 59 home"><span>P59</span><strong>PLANETS 59<small>Weed Delivery menu</small></strong></Link>
         <nav><a href="#delivery-menu">Menu</a><a href="#how-to-order">How to order</a></nav>
       </header>
+      <SixRedLeafTopBanner />
       <DeliveryBanner />
       <section className="p59TermsBanner" aria-labelledby="p59-delivery-terms"><div><p>PLANETS 59 WEED DELIVERY DETAILS</p><h2 id="p59-delivery-terms"><span>$60 PRODUCT MINIMUM</span><span>$10 DELIVERY FEE</span><span>DELIVERY HOURS 10:00 a.m.–10:00 p.m.</span></h2></div><a href="#how-to-order">Read the ordering steps</a></section>
 

@@ -519,6 +519,16 @@ button { cursor: pointer; font-family: inherit; }
   margin-top: var(--homepage-nav-clearance);
 }
 
+/* Sponsored banner is the first content under the fixed nav, so the title no longer needs nav clearance. */
+[data-sixredleaf-top-banner] + [data-home-title-block] {
+  margin-top: 0;
+}
+
+/* Pages without the store nav still need to clear the fixed announcement bar. */
+body:not(:has(#main-nav)):not(:has(.p59Header)) [data-sixredleaf-top-banner] {
+  margin-top: var(--delivery-announcement-height);
+}
+
 [data-home-title-block] + [data-fleet-homepage-announcement] {
   margin-top: 0;
 }
