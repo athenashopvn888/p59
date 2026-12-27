@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import styles from "./Navbar.module.css";
 import { SHOW_CIGARETTES } from "../lib/siteConfig";
+import SixRedLeafTopBanner from "./SixRedLeafTopBanner";
 
 const FLOWER_LINKS = [
   { href: "/exotic-weed", label: "Exotic Weed" },
@@ -52,6 +53,7 @@ export default function Navbar() {
   const advanceMenuGrid = () => { const menuGrid = menuGridRef.current; if (!menuGrid) return; const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; menuGrid.scrollBy({ left: Math.max(180, menuGrid.clientWidth * 0.75), behavior: reduceMotion ? "auto" : "smooth" }); };
 
   return (
+    <>
     <nav className={styles.navbar} id="main-nav">
       <div className={styles.topBar}>
         <Link href="/" className={styles.logo}>
@@ -162,5 +164,7 @@ export default function Navbar() {
         </div>
       )}
     </nav>
+    <SixRedLeafTopBanner />
+    </>
   );
 }
