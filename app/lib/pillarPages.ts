@@ -148,6 +148,26 @@ export const NATIVE_CIG_FAQS: StoreFaq[] = [
     q: "Do nicotine pouches or grabba have their own Torbram landing pages?",
     a: "No. When pouches or grabba are listed, they appear on the cigarette category menu. This page owns Native cigarette neighbourhood intent for Torbram Unit 59.",
   },
+  {
+    q: "Are cigarette sales at PLANETS 59 on Torbram packs and cartons only?",
+    a: "Yes. Cigarette sales at 8500 Torbram Rd Unit 59 are packs and cartons only. There are no loose sales. Adults 19+ need valid photo ID at the Torbram / Airport Road counter.",
+  },
+  {
+    q: "What are the hours and street address for Native cigarettes at Unit 59?",
+    a: "PLANETS 59 is at 8500 Torbram Rd Unit 59, Brampton, ON L6T 5C6, on the Torbram / Airport Road corridor in northeast Brampton. Walk-in is open 24 hours daily. Call +1 (289) 536-7493.",
+  },
+  {
+    q: "Where do live cigarette pack and carton prices on this Torbram page come from?",
+    a: "Names and posted prices come from the same live store menu that fills /items/cigarettes. A card can change during the day. Confirm the current listing on this page or at the Unit 59 counter. This page does not invent stock.",
+  },
+  {
+    q: "Do adults need photo ID to buy cigarette packs and cartons at Unit 59?",
+    a: "Yes. PLANETS 59 serves adults 19+ only. Bring valid government photo ID for walk-in cigarette packs and cartons at 8500 Torbram Rd Unit 59.",
+  },
+  {
+    q: "Can I walk in 24 hours, or ask about delivery, for cigarette packs and cartons from Torbram Road?",
+    a: "Walk-in at 8500 Torbram Rd Unit 59 is open 24 hours daily. Delivery is a separate 10 a.m. to 10 p.m. courier and is not a 24-hour cigarette drop-off. The dispatcher confirms whether a Brampton address can be served. Adults 19+ with valid photo ID.",
+  },
 ];
 
 export const NIC_VAPE_FAQS: StoreFaq[] = [
