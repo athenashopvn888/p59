@@ -35,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/weed-delivery-brampton`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${BASE}/24-hour-dispensary-torbram`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE}/weed-delivery-torbram`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
-    ...(SHOW_CIGARETTES ? [{ url: `${BASE}/native-cigarettes-torbram`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 }] : []),
+    ...(SHOW_CIGARETTES ? [{ url: `${BASE}/native-cigarettes-torbram`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 }] : []),
     { url: `${BASE}/nicotine-vape-torbram`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/vape-shop-torbram`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: `${BASE}/weed-dispensary-torbram`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
