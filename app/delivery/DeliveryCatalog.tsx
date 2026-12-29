@@ -1,5 +1,6 @@
 "use client";
 
+import SodDeliveryScript from "next/script";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
@@ -131,6 +132,8 @@ export default function Catalog({ products }: { products: Product[] }) {
         </ol>
       </section>
       <ProductDetailsDrawer product={selectedProduct} storeName="Planets 59" onClose={closeDetails} pricing={selectedProduct?<ProductPricing product={selectedProduct}/>:null}/>
+      <div data-sod-nonflower-menu="P59" />
+      <SodDeliveryScript src="https://milestone-1-demo.vercel.app/delivery-nonflower.js" strategy="afterInteractive" />
     </main>
   );
 }
