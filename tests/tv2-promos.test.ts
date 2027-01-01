@@ -15,13 +15,11 @@ test("TV2 daytime uses America/Toronto regardless of process timezone", () => {
   assert.equal(isTv2Daytime(new Date("2026-10-07T21:30:00.000Z")), false);
 });
 
-test("daytime cigarette promo uses the store's own THC vape art and leaves VAPES unchanged", () => {
-  const collage = {
-    src: "/banners/07_planets59_thc_vape.webp",
-    alt: "Planet S59 THC Vape",
-  };
-  assert.deepEqual(getTv2DaytimePromo("CIGARETTES", true, 0), collage);
-  assert.deepEqual(getTv2DaytimePromo("CIGARETTES", true, 10_000), collage);
+test("daytime cigarette slot follows the store switch without a fixed collage", () => {
+  for (const elapsedMs of [0, 10_000, 20_000]) {
+    assert.equal(getTv2DaytimePromo("CIGARETTES", true, elapsedMs), undefined);
+    assert.equal(getCigaretteOfferPromo(true, elapsedMs), undefined);
+  }
   assert.match(getTv2DaytimePromo("VAPES", true)?.alt || "", /Ultimate Cannabis Collection/);
   assert.equal(getTv2DaytimePromo("CIGARETTES", false), undefined);
 });
